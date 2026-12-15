@@ -419,7 +419,7 @@
       <span>操作：拖曳積木移動；選取後拖曳外圈手把可 360° 旋轉，或使用滾輪／鍵盤 ← → 微調。</span>
       <span>幾何規格：3u × 3u 標準 T 塊，圓盤半徑 R = 3.35u（含約 6% 容錯）</span>
       <span>👋 <a href="https://herman917.github.io/herman-home/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;opacity:0.85;">https://herman917.github.io/herman-home/</a></span>
-      <span>在線人數: 1028</span>
+      <span>在線人數: 1028 ｜ 瀏覽次數: <span id="visitCountVal">--</span></span>
     </div>
   </div>
 
@@ -1331,6 +1331,21 @@
 
       initGame();
       requestAnimationFrame(renderLoop);
+
+      (function recordPageVisit() {
+        const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHs9OjJ9xWq92qXpXhTWwlvGhbi77CUK9EoCWVsPdKxpbwBpyZ8p4Sg4VeD1er_LGE/exec';
+        const WORK_URL = 'https://herman917.github.io/4TPuzzle/';
+        const WORK_NAME = '孔明四 T 入圓';
+        const el = document.getElementById('visitCountVal');
+        fetch(`${GAS_ENDPOINT}?action=visit&url=${encodeURIComponent(WORK_URL)}&name=${encodeURIComponent(WORK_NAME)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (el && data && data.ok && data.count !== undefined) {
+              el.textContent = Number(data.count).toLocaleString();
+            }
+          })
+          .catch(() => {});
+      })();
     })();
   </script>
 </body>
